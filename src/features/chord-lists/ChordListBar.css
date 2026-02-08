@@ -91,7 +91,7 @@
 .close-list-btn {
   width: 28px;
   height: 28px;
-  background: #eee;
+  background: var(--color-bg-neutral);
   color: var(--color-text-secondary);
   border: none;
   border-radius: var(--radius-circle);
@@ -149,7 +149,7 @@
 
 .chord-tag-remove {
   padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
-  color: #aaa;
+  color: var(--color-text-muted);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;

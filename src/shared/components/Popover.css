@@ -61,10 +61,18 @@
 }
 
 .confirm-cancel {
-  background: #eee;
-  color: #555;
+  background: var(--color-bg-neutral);
+  color: var(--color-text-secondary);
 }
 
 .confirm-cancel:hover {
   background: var(--color-border);
+}
+
+.confirm-add {
+  background: var(--color-success);
+}
+
+.confirm-add:hover {
+  background: var(--color-success-hover);
 }

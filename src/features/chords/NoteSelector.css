@@ -30,7 +30,7 @@
 
 .note-button:hover {
   border-color: var(--color-success);
-  background: #f9f9f9;
+  background: var(--color-bg-hover-subtle);
 }
 
 .note-button.active {

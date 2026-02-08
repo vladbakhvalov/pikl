@@ -20,7 +20,11 @@
   --color-bg-panel: #fafafa;
   --color-bg-card: #f8f9fb;
   --color-bg-hover: #f0f0f0;
+  --color-bg-hover-subtle: #f9f9f9;
+  --color-bg-hover-warm: #fff8f0;
   --color-bg-chord-tag: #eef;
+  --color-bg-active-card: #f0f3ff;
+  --color-bg-neutral: #eee;
 
   --color-brand-primary: #667eea;
   --color-brand-secondary: #764ba2;

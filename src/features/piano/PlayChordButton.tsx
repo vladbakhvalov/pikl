@@ -85,7 +85,7 @@ export function PlayChordButton({
             <div className="confirm-popover">
               <p>This list is already saved. Add chord to it?</p>
               <div className="confirm-actions">
-                <button className="confirm-btn confirm-yes" style={{ background: '#4CAF50' }} onClick={() => { onAddToList(); setConfirmAdd(false); }}>Add</button>
+                <button className="confirm-btn confirm-yes confirm-add" onClick={() => { onAddToList(); setConfirmAdd(false); }}>Add</button>
                 <button className="confirm-btn confirm-cancel" onClick={() => setConfirmAdd(false)}>Cancel</button>
               </div>
             </div>

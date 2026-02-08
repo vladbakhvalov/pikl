@@ -30,7 +30,7 @@
 
 .filter-button:hover {
   border-color: var(--color-info);
-  background: #f9f9f9;
+  background: var(--color-bg-hover-subtle);
 }
 
 .filter-button.active {

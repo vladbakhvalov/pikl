@@ -4,6 +4,9 @@ import React from 'react';
 import { NoteSelector } from '../features/chords/NoteSelector';
 import { ChordFilter } from '../features/chords/ChordFilter';
 import { ChordList } from '../features/chords/ChordList';
+import { Piano } from '../features/piano/Piano';
+import { ChordListBar } from '../features/chord-lists/ChordListBar';
+import { SavedListsBrowser } from '../features/chord-lists/SavedListsBrowser';
 import type { Chord } from '../features/chords/types';
 
 // ---- React.memo wrapping ----
@@ -25,6 +28,24 @@ describe('Performance: React.memo wrapping', () => {
 
   it('ChordList is memoized', () => {
     expect((ChordList as unknown as { $$typeof: symbol }).$$typeof).toBe(
+      Symbol.for('react.memo')
+    );
+  });
+
+  it('Piano is memoized', () => {
+    expect((Piano as unknown as { $$typeof: symbol }).$$typeof).toBe(
+      Symbol.for('react.memo')
+    );
+  });
+
+  it('ChordListBar is memoized', () => {
+    expect((ChordListBar as unknown as { $$typeof: symbol }).$$typeof).toBe(
+      Symbol.for('react.memo')
+    );
+  });
+
+  it('SavedListsBrowser is memoized', () => {
+    expect((SavedListsBrowser as unknown as { $$typeof: symbol }).$$typeof).toBe(
       Symbol.for('react.memo')
     );
   });

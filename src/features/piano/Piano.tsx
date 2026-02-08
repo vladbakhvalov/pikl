@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { NoteName } from '../chords/types';
 import type { ChordNoteWithOctave } from './types';
 import { noteToSemitone } from '../chords/noteUtils';
@@ -16,7 +17,7 @@ interface PianoProps {
   onKeyClick?: (note: NoteName, octave: number) => void;
 }
 
-export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
+export const Piano = memo(function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
   const { playNote } = useAudioSynthesis();
 
   const isHighlighted = (note: NoteName, octave: number): boolean => {
@@ -65,4 +66,4 @@ export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
       ))}
     </div>
   );
-}
+});

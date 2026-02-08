@@ -35,7 +35,7 @@
 
 .browser-btn:hover {
   background: var(--color-border-alt);
-  border-color: #ccc;
+  border-color: var(--color-border-dark);
 }
 
 .no-lists {
@@ -69,7 +69,7 @@
 
 .list-card.active {
   border-color: var(--color-brand-primary);
-  background: #f0f3ff;
+  background: var(--color-bg-active-card);
 }
 
 .list-card-header {
@@ -100,7 +100,7 @@
 
 .list-card-count {
   font-size: 11px;
-  color: #888;
+  color: var(--color-text-muted);
   flex-shrink: 0;
   margin-left: var(--spacing-sm);
 }
@@ -135,7 +135,7 @@
 
 .list-card-date {
   font-size: 10px;
-  color: #aaa;
+  color: var(--color-text-muted);
 }
 
 .list-card-actions {

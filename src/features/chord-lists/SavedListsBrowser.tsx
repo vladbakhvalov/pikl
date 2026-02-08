@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, memo } from 'react';
 import type { ChordListData } from './types';
 import { MAX_VISIBLE_CHORD_TAGS } from './constants';
 import { ConfirmPopover } from '../../shared/components/Popover';
@@ -14,7 +14,7 @@ interface SavedListsBrowserProps {
   onImport: (json: string) => void;
 }
 
-export function SavedListsBrowser({
+export const SavedListsBrowser = memo(function SavedListsBrowser({
   lists,
   activeListId,
   onOpen,
@@ -117,4 +117,4 @@ export function SavedListsBrowser({
       )}
     </div>
   );
-}
+});

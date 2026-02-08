@@ -47,7 +47,7 @@
 
 .chord-button:hover {
   border-color: var(--color-warning);
-  background: #fff8f0;
+  background: var(--color-bg-hover-warm);
 }
 
 .chord-button.active {

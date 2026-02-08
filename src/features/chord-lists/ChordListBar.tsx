@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, memo } from 'react';
 import type { ChordListData, ChordListEntry } from './types';
 import { ConfirmPopover } from '../../shared/components/Popover';
 import './ChordListBar.css';
@@ -14,7 +14,7 @@ interface ChordListBarProps {
   onClose: () => void;
 }
 
-export function ChordListBar({
+export const ChordListBar = memo(function ChordListBar({
   activeList,
   isDirty,
   onRename,
@@ -147,4 +147,4 @@ export function ChordListBar({
       )}
     </div>
   );
-}
+});

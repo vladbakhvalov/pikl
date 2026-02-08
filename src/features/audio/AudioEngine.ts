@@ -29,7 +29,7 @@ export class AudioEngine {
 
   private getContext(): AudioContext {
     if (!this.audioContext) {
-      this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      this.audioContext = new AudioContext();
     }
     return this.audioContext;
   }

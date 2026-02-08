@@ -76,7 +76,7 @@
   height: 140px;
   background: var(--color-piano-black);
   color: white;
-  border: 1px solid #000;
+  border: 1px solid black;
   pointer-events: auto;
   transform: translateX(-50%);
   margin-left: 1px;
