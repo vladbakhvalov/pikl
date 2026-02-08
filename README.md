@@ -1,229 +1,167 @@
-# 🎹 Piano Chord Learner
+# 🎹 Piano Chord Learner (pikl)
 
-A React + TypeScript web application that helps you learn chord theory and visualize piano keys. Select a note and chord type to see which keys to press and hear the sound.
+An interactive web application for learning chord theory and visualising piano keys. Select a root note and chord type to see highlighted keys on a two‑octave keyboard, hear real‑time audio synthesis, and organise your favourite chords into reusable lists.
+
+Built with **React 19**, **TypeScript 5.9**, **Vite 7**, and the **Web Audio API**.
+
+---
 
 ## Features
 
-- **Interactive Piano Keyboard**: Two-octave keyboard (C3 to B4) with clickable keys
-- **Real Sound Output**: Uses Web Audio API to play individual notes and complete chords
-- **Chord Library**: 28+ chord types including major, minor, dominant, diminished, augmented, and altered chords
-- **Chord Filtering**: Filter chords by category to find the type you're looking for
-- **Visual Feedback**: Keys light up to show which notes are part of the selected chord
-- **Chord Info**: Displays the notes that make up each chord
+### Core
 
-## What You Can Do
+| Feature | Description |
+|---------|-------------|
+| **Interactive Piano** | Two-octave keyboard (C3–B4) with clickable white and black keys. Click any key to hear the note. |
+| **Chord Visualisation** | Selecting a chord highlights the matching keys on the piano in real time. |
+| **Audio Synthesis** | Web Audio API oscillators with ADSR envelope produce sine‑wave tones — no audio files needed. |
+| **35 Chord Types** | Major, minor, dominant, diminished, augmented, altered, and miscellaneous chords for every root note. |
+| **Category Filter** | Filter the chord list by category (Major, Minor, Dominant, Diminished, Augmented, Altered, Misc) or show all. |
+| **Play Full Chords** | A dedicated button plays every note in the selected chord simultaneously. |
 
-1. **Select a Root Note**: Choose from C to B, including sharps and flats
-2. **Browse Chords**: See all available chord types for your selected note
-3. **Filter by Category**: Narrow down chords by category:
-   - Show all
-   - Major
-   - Minor
-   - Dominant
-   - Diminished
-   - Augmented
-   - Altered
-   - Misc
+### Chord Lists
 
-4. **Click Piano Keys**: Play individual notes on the keyboard
-5. **Play Full Chords**: Click "Play Chord" to hear the complete chord
+| Feature | Description |
+|---------|-------------|
+| **Create & Name** | Create named chord lists and add chords with a single click. |
+| **Edit** | Remove individual chords, drag‑and‑drop to reorder, rename at any time. |
+| **Save / Dirty Tracking** | Changes are tracked; save to persist to `localStorage`. |
+| **Browse Saved Lists** | Card‑based browser shows all saved lists with chord tag previews. |
+| **Delete with Confirmation** | Removing a saved list requires confirmation via a popover dialog. |
+| **Export / Import** | Export a single list or all lists as JSON. Import from a JSON file with format validation and ID deduplication. |
+
+### Quality & Accessibility
+
+| Feature | Description |
+|---------|-------------|
+| **ARIA Labels** | Piano keys, note buttons, filter buttons, chord list, and popovers all carry proper ARIA attributes. |
+| **Focus Management** | Popovers auto‑focus the first interactive element; focus trap prevents tabbing out. |
+| **Keyboard Navigation** | Escape closes popovers; Enter/Escape work on inline inputs. |
+| **Error Boundary** | Root‑level error boundary with a "Try Again" button and optional render‑prop fallback. |
+| **Responsive Layout** | Two‑panel design adapts to different viewport sizes. |
+
+---
 
 ## Supported Chords
 
-For each root note, the app includes:
+All chords are defined relative to a C root and transposed dynamically:
 
-**Major**: C, Cmaj7, C6, C6/9, C9, Cmaj9, C11, Cmaj11, C13, Cmaj13, Cadd
+| Category | Chords |
+|----------|--------|
+| **Major** (11) | C, Cmaj7, C6, C6/9, C9, Cmaj9, C11, Cmaj11, C13, Cmaj13, Cadd |
+| **Minor** (6) | Cm, Cm7, Cm6, Cm9, Cm11, Cm13 |
+| **Dominant** (3) | C7, C7‑5, C7+5 |
+| **Diminished** (3) | Cdim, Cdim7, Cm7b5 |
+| **Augmented** (2) | Caug, Caug7 |
+| **Altered** (1) | CmM7 |
+| **Misc** (2) | Csus, C5 |
 
-**Minor**: Cm, Cm7, Cm6, Cm9, Cm11, Cm13
+---
 
-**Dominant**: C7, C7-5, C7+5
-
-**Diminished**: Cdim, Cdim7, Cm7b5
-
-**Augmented**: Caug, Caug7
-
-**Altered**: CmM7
-
-**Misc**: Csus, C5
-
-## Setup & Installation
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
-- npm or yarn
+- **Node.js** ≥ 18
+- **npm** (bundled with Node)
 
-### Getting Started
+### Install & Run
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+```bash
+# Clone the repository
+# Install dependencies
+npm install
 
-2. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
+# Start the dev server
+npm run dev
+```
 
-3. **Open in browser**:
-   - The app will be available at `http://localhost:5174` (or the port shown in the terminal)
-   - Open this URL in your web browser
+Open the URL shown in the terminal (usually `http://localhost:5173`).
 
-### Building for Production
+### Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start the Vite dev server with HMR |
+| `npm run build` | Type‑check with `tsc` then build for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Lint with ESLint (flat config) |
+| `npm test` | Run tests in watch mode (Vitest) |
+| `npm run test:run` | Run the full test suite once |
+
+### Production Build
 
 ```bash
 npm run build
 ```
 
-The optimized build will be in the `dist/` directory.
-
-## Project Structure
-
-```
-src/
-├── App.tsx                    # Main application component
-├── App.css                    # Main app styles
-├── types.ts                   # TypeScript type definitions
-├── components/
-│   ├── Piano.tsx              # Interactive keyboard component
-│   ├── NoteSelector.tsx       # Note selection buttons
-│   ├── ChordList.tsx          # Chord selection display
-│   ├── ChordFilter.tsx        # Category filter buttons
-│   └── PlayChordButton.tsx    # Play chord button & info
-├── hooks/
-│   └── useAudioSynthesis.ts   # WebAudio synthesis hook
-├── utils/
-│   └── noteUtils.ts           # Note frequency & manipulation utilities
-├── data/
-│   └── chords.ts              # Chord definitions with intervals
-└── styles/
-    ├── Piano.css              # Keyboard styles
-    ├── NoteSelector.css       # Note selector styles
-    ├── ChordFilter.css        # Filter button styles
-    ├── ChordList.css          # Chord list styles
-    └── PlayChordButton.css    # Play button styles
-```
-
-## How It Works
-
-### Audio Synthesis
-
-The app uses the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) to:
-- Calculate note frequencies based on the equal temperament tuning system
-- Generate sine wave oscillators for each note in a chord
-- Apply a simple ADSR envelope (Attack, Decay, Sustain, Release)
-
-### Chord Theory
-
-Chords are defined as intervals (in semitones) from a root note:
-- **Major (C)**: Root (0) + Major Third (4 semitones) + Perfect Fifth (7 semitones) = [0, 4, 7]
-- **Minor (Cm)**: Root (0) + Minor Third (3 semitones) + Perfect Fifth (7 semitones) = [0, 3, 7]
-- **Dominant 7 (C7)**: Major + Minor 7th = [0, 4, 7, 10]
-
-## Browser Compatibility
-
-- Chrome/Chromium 14+
-- Firefox 25+
-- Safari 6+
-- Edge 12+
-
-The app requires Web Audio API support.
-
-## Tips for Learning
-
-1. Start with **Major** and **Minor** chords - they're the foundation
-2. Use the **Piano** to listen to how different chord extensions sound
-3. Pay attention to how **semitone intervals** create different chord qualities
-4. Try **dominant 7** and **9** chords to hear how extensions change the character
-5. Experiment with **Altered** chords to understand tension and resolution
-
-## Future Enhancements
-
-Potential features for future updates:
-- MIDI input support
-- Keyboard shortcuts for note/key selection
-- Chord progressions and song patterns
-- Note name display on keyboard
-- Different voicings (inversions) of the same chord
-- Chord progression "playalong" mode
-- Dark mode theme
-- Save/load favorite chords
-
-## Technologies Used
-
-- **React 18** - UI framework
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Ultra-fast build tool
-- **Web Audio API** - Sound synthesis
-- **CSS3** - Styling and layout
-
-## License
-
-MIT
+Outputs to `dist/`. Lazy‑loaded chunks for `ChordListBar` and `SavedListsBrowser` are split automatically.
 
 ---
 
-**Enjoy learning chords! 🎵**
+## Testing
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The project has **317 tests** across **27 test files**, all using **Vitest** + **jsdom** + **React Testing Library**.
 
-## Expanding the ESLint configuration
+```bash
+# Run once
+npm run test:run
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Watch mode
+npm test
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Test Organisation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Category | Files | Examples |
+|----------|-------|---------|
+| **Component** (10) | App, Piano, ChordList, ChordFilter, NoteSelector, PlayChordButton, ChordListBar, SavedListsBrowser, Popover, ErrorBoundary | Rendering, user interaction, prop callbacks |
+| **Hook** (6) | useAudioSynthesis, useActiveList, useChordLists, useChordListStorage, useChordSelection, useClickOutside | State transitions, side effects |
+| **Unit / Logic** (4) | chords, noteUtils, getChordDisplayName, constants | Chord definitions, frequency math, display names |
+| **Integration** (2) | AudioEngine, storage | WebAudio mocks, localStorage persistence |
+| **Cross‑cutting** (4) | accessibility, architecture, performance, errorHandling | ARIA compliance, React.memo, React.lazy, barrel exports |
+| **Regression** (1) | quickFixes | Inline style removal, CSS tokens, hooks barrel |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## Architecture
+
+### Design Principles
+
+- **Feature‑based modules** — each domain (audio, chords, chord‑lists, piano) is self‑contained with its own types, components, hooks, constants, styles, and barrel exports.
+- **Named barrel exports** — no `export *`; every barrel explicitly lists its public API.
+- **Repository pattern** — `ChordListRepository` interface decouples storage from business logic, making hooks fully testable without `localStorage`.
+- **Shared AudioEngine context** — `AudioEngineProvider` at the root gives every component the same `AudioEngine` instance. `useAudioSynthesis` falls back to a local engine outside the provider (e.g. in tests).
+- **Performance** — heavy components wrapped in `React.memo`; conditional panels lazy‑loaded with `React.lazy` + `Suspense`; stable callbacks via `useCallback` and `useRef`.
+- **CSS design tokens** — ~50 custom properties on `:root` covering colours, radii, spacing, shadows, and transitions.
+- **Strict TypeScript** — `strict: true`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `erasableSyntaxOnly`, target ES2022.
+
+### How Audio Works
+
+The `AudioEngine` class uses the Web Audio API to:
+
+1. Calculate note frequencies using equal‑temperament tuning (f = 440 × 2^((n − 57) / 12) where n is the MIDI note number).
+2. Create `OscillatorNode` + `GainNode` pairs for each note.
+3. Apply an ADSR‑like gain envelope (fast attack → sustain → release).
+4. Cancel all active oscillators on `stopAll()` before starting a new chord.
+5. Gracefully handle browser autoplay policies (catches `NotAllowedError` silently).
+
+
+## Technologies
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React | 19.2 | UI framework |
+| TypeScript | 5.9 | Static typing |
+| Vite | 7.3 | Dev server & bundler |
+| Vitest | 4.0 | Test runner |
+| React Testing Library | 16.3 | Component testing |
+| ESLint | 9.39 | Linting |
+| Web Audio API | — | Sound synthesis |
+| CSS Custom Properties | — | Design token system |
+
+---
+
+## License
+
+[MIT](LICENSE)
