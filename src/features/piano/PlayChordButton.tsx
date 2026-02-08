@@ -78,7 +78,6 @@ export function PlayChordButton({
           </div>
         ) : confirmAdd ? (
           <Popover
-            trigger={<span />}
             open={confirmAdd}
             onOpenChange={setConfirmAdd}
           >

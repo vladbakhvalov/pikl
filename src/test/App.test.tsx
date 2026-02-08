@@ -115,14 +115,14 @@ describe('App', () => {
     expect(screen.queryByText(/Play Chord/)).not.toBeInTheDocument();
   });
 
-  it('renders Saved Lists section', () => {
+  it('renders Saved Lists section', async () => {
     render(<App />);
-    expect(screen.getByText(/Saved Lists/)).toBeInTheDocument();
+    expect(await screen.findByText(/Saved Lists/)).toBeInTheDocument();
   });
 
-  it('shows "No saved lists yet" initially', () => {
+  it('shows "No saved lists yet" initially', async () => {
     render(<App />);
-    expect(screen.getByText(/No saved lists yet/)).toBeInTheDocument();
+    expect(await screen.findByText(/No saved lists yet/)).toBeInTheDocument();
   });
 
   it('does not show ChordListBar when no active list', () => {
@@ -131,7 +131,7 @@ describe('App', () => {
   });
 
   describe('chord list workflow', () => {
-    it('can create a new list via the add-to-list button', () => {
+    it('can create a new list via the add-to-list button', async () => {
       render(<App />);
       selectNote('C');
       selectChordByIndex(0);
@@ -148,7 +148,7 @@ describe('App', () => {
       fireEvent.click(screen.getByText('Create'));
 
       // ChordListBar should appear with the list name
-      expect(screen.getByText('My Chords')).toBeInTheDocument();
+      expect(await screen.findByText('My Chords')).toBeInTheDocument();
     });
   });
 });

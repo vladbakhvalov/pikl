@@ -1,6 +1,6 @@
-import { useCallback, useRef } from 'react';
+import { lazy, Suspense, useCallback, useRef } from 'react';
 import type { ChordListEntry } from './shared/types';
-import { EXPORT_ALL_FILENAME, MIME_TYPE_JSON } from './features/chord-lists/constants';
+import { EXPORT_ALL_FILENAME } from './features/chord-lists/constants';
 import { useChordLists } from './features/chord-lists/useChordLists';
 import { useChordSelection } from './app/useChordSelection';
 import { Piano } from './features/piano/Piano';
@@ -8,23 +8,15 @@ import { NoteSelector } from './features/chords/NoteSelector';
 import { ChordFilter } from './features/chords/ChordFilter';
 import { ChordList } from './features/chords/ChordList';
 import { PlayChordButton } from './features/piano/PlayChordButton';
-import { ChordListBar } from './features/chord-lists/ChordListBar';
-import { SavedListsBrowser } from './features/chord-lists/SavedListsBrowser';
+import { downloadJson } from './shared/utils/downloadJson';
 import './App.css';
 
-function downloadJson(json: string, filename: string): void {
-  try {
-    const blob = new Blob([json], { type: MIME_TYPE_JSON });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  } catch (err) {
-    console.warn('Failed to download file:', err);
-  }
-}
+const ChordListBar = lazy(() =>
+  import('./features/chord-lists/ChordListBar').then(m => ({ default: m.ChordListBar })),
+);
+const SavedListsBrowser = lazy(() =>
+  import('./features/chord-lists/SavedListsBrowser').then(m => ({ default: m.SavedListsBrowser })),
+);
 
 function App() {
   const {
@@ -133,29 +125,33 @@ function App() {
             </>
           )}
 
-          <SavedListsBrowser
-            lists={savedLists}
-            activeListId={activeList?.id}
-            onOpen={handleOpenList}
-            onDelete={deleteList}
-            onExportOne={handleExportOne}
-            onExportAll={handleExportAll}
-            onImport={handleImport}
-          />
+          <Suspense fallback={null}>
+            <SavedListsBrowser
+              lists={savedLists}
+              activeListId={activeList?.id}
+              onOpen={handleOpenList}
+              onDelete={deleteList}
+              onExportOne={handleExportOne}
+              onExportAll={handleExportAll}
+              onImport={handleImport}
+            />
+          </Suspense>
         </div>
 
         <div className="right-panel">
           {activeList && (
-            <ChordListBar
-              activeList={activeList}
-              isDirty={isDirty}
-              onRename={renameList}
-              onRemoveChord={removeChordFromList}
-              onReorder={reorderChords}
-              onChordClick={handleListChordClick}
-              onSave={saveList}
-              onClose={closeList}
-            />
+            <Suspense fallback={null}>
+              <ChordListBar
+                activeList={activeList}
+                isDirty={isDirty}
+                onRename={renameList}
+                onRemoveChord={removeChordFromList}
+                onReorder={reorderChords}
+                onChordClick={handleListChordClick}
+                onSave={saveList}
+                onClose={closeList}
+              />
+            </Suspense>
           )}
 
           <Piano highlightedNotes={highlightedNotes} />

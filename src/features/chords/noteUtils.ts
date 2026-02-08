@@ -55,13 +55,16 @@ export function getNoteFrequency(note: NoteName, octave: number): number {
   return A4_FREQ * Math.pow(2, (midiNote - A4_MIDI) / SEMITONES_PER_OCTAVE);
 }
 
+/** Given an array of enharmonic options, prefer the flat spelling. */
+export function preferFlat(options: NoteName[]): NoteName {
+  return options.find(n => n.includes('b')) || options[0];
+}
+
 export function getChordNotes(rootNote: NoteName, intervals: number[]): NoteName[] {
   const rootSemitone = noteToSemitone[rootNote];
   return intervals.map(interval => {
     const semitone = (rootSemitone + interval) % SEMITONES_PER_OCTAVE;
-    const options = semitonesToNote[semitone];
-    const flatOption = options.find(note => note.includes('b'));
-    return flatOption || options[0];
+    return preferFlat(semitonesToNote[semitone]);
   });
 }
 
@@ -76,8 +79,7 @@ export function getChordNotesWithOctave(
     const octave = startOctave + Math.floor(absoluteSemitone / SEMITONES_PER_OCTAVE);
     const semitone = absoluteSemitone % SEMITONES_PER_OCTAVE;
     const options = semitonesToNote[semitone];
-    const flatOption = options.find(n => n.includes('b'));
-    const note = flatOption || options[0];
+    const note = preferFlat(options);
     return { note, octave };
   });
 }

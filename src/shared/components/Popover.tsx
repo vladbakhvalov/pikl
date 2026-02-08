@@ -3,7 +3,7 @@ import { useClickOutside } from '../hooks/useClickOutside';
 import './Popover.css';
 
 interface PopoverProps {
-  trigger: React.ReactNode;
+  trigger?: React.ReactNode;
   children: React.ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -46,7 +46,7 @@ export function Popover({ trigger, children, open: controlledOpen, onOpenChange 
 
   return (
     <div className="popover-wrapper" ref={popoverRef}>
-      <div className="popover-trigger" onClick={() => setOpen(!isOpen)}>{trigger}</div>
+      {trigger && <div className="popover-trigger" onClick={() => setOpen(!isOpen)}>{trigger}</div>}
       {isOpen && (
         <div
           className="popover-content"
