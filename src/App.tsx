@@ -1,15 +1,14 @@
-import { useState, useMemo, useCallback } from 'react';
-import type { NoteName, ChordCategory, Chord, SelectedChord, ChordListEntry } from './types';
-import { chordDefinitions } from './data/chords';
-import { getChordNotes, getChordNotesWithOctave } from './utils/noteUtils';
-import { useChordLists } from './hooks/useChordLists';
-import { Piano } from './components/Piano';
-import { NoteSelector } from './components/NoteSelector';
-import { ChordFilter } from './components/ChordFilter';
-import { ChordList } from './components/ChordList';
-import { PlayChordButton } from './components/PlayChordButton';
-import { ChordListBar } from './components/ChordListBar';
-import { SavedListsBrowser } from './components/SavedListsBrowser';
+import { useCallback } from 'react';
+import type { ChordListEntry } from './shared/types';
+import { useChordLists } from './features/chord-lists/useChordLists';
+import { useChordSelection } from './app/useChordSelection';
+import { Piano } from './features/piano/Piano';
+import { NoteSelector } from './features/chords/NoteSelector';
+import { ChordFilter } from './features/chords/ChordFilter';
+import { ChordList } from './features/chords/ChordList';
+import { PlayChordButton } from './features/piano/PlayChordButton';
+import { ChordListBar } from './features/chord-lists/ChordListBar';
+import { SavedListsBrowser } from './features/chord-lists/SavedListsBrowser';
 import './App.css';
 
 function downloadJson(json: string, filename: string) {
@@ -23,14 +22,23 @@ function downloadJson(json: string, filename: string) {
 }
 
 function App() {
-  const [selectedNote, setSelectedNote] = useState<NoteName | null>(null);
-  const [selectedChordName, setSelectedChordName] = useState<string | null>(null);
-  const [filterCategory, setFilterCategory] = useState<ChordCategory>('Show all');
+  const {
+    selectedNote,
+    filterCategory,
+    setFilterCategory,
+    displayChords,
+    selectedChordNotes,
+    highlightedNotes,
+    handleSelectChord,
+    handleSelectNote,
+    selectFromEntry,
+  } = useChordSelection();
 
   const {
     savedLists,
     activeList,
     isDirty,
+    createListWithChord,
     createList,
     openList,
     closeList,
@@ -46,63 +54,10 @@ function App() {
     importLists,
   } = useChordLists();
 
-  // Filter chords by category
-  const filteredChords = useMemo(() => {
-    return chordDefinitions.filter(
-      chord => filterCategory === 'Show all' || chord.category === filterCategory
-    );
-  }, [filterCategory]);
-
-  // Create display names for chords based on selected note
-  const displayChords = useMemo(() => {
-    if (!selectedNote) return [];
-    return filteredChords.map(chord => ({
-      ...chord,
-      displayName: chord.name.replace('C', selectedNote),
-    }));
-  }, [selectedNote, filteredChords]);
-
-  // Get the selected chord object
-  const selectedChord = useMemo(() => {
-    if (!selectedChordName) return null;
-    return chordDefinitions.find(chord => chord.name === selectedChordName) || null;
-  }, [selectedChordName]);
-
-  // Calculate the actual notes for the selected chord
-  const selectedChordNotes: SelectedChord | null = useMemo(() => {
-    if (!selectedNote || !selectedChord) return null;
-
-    const notes = getChordNotes(selectedNote, selectedChord.intervals);
-    const notesWithOctave = getChordNotesWithOctave(selectedNote, selectedChord.intervals, 3);
-    const displayName = selectedChord.name.replace('C', selectedNote);
-
-    return {
-      rootNote: selectedNote,
-      chord: selectedChord,
-      notes,
-      notesWithOctave,
-      displayName,
-    };
-  }, [selectedNote, selectedChord]);
-
-  const highlightedNotes = selectedChordNotes?.notesWithOctave || [];
-
-  const handleSelectChord = useCallback((chord: Chord) => {
-    setSelectedChordName(chord.name);
-  }, []);
-
-  const handleSelectNote = useCallback((note: NoteName) => {
-    setSelectedNote(note);
-    setSelectedChordName(null);
-    setFilterCategory('Show all');
-  }, []);
-
   // Select a chord from the list bar tag click
   const handleListChordClick = useCallback((entry: ChordListEntry) => {
-    setSelectedNote(entry.rootNote);
-    setSelectedChordName(entry.chordName);
-    setFilterCategory('Show all');
-  }, []);
+    selectFromEntry(entry.rootNote, entry.chordName);
+  }, [selectFromEntry]);
 
   // Add current chord to the active list
   const handleAddToList = useCallback(() => {
@@ -110,16 +65,14 @@ function App() {
     addChordToList(selectedNote, selectedChordNotes.chord.name, selectedChordNotes.displayName);
   }, [selectedChordNotes, selectedNote, addChordToList]);
 
-  // Create a new list and add the current chord
+  // Create a new list and add the current chord — atomic, no race condition
   const handleCreateListAndAdd = useCallback((name: string) => {
-    createList(name);
     if (selectedChordNotes && selectedNote) {
-      // Delay to let state settle
-      setTimeout(() => {
-        addChordToList(selectedNote, selectedChordNotes.chord.name, selectedChordNotes.displayName);
-      }, 0);
+      createListWithChord(name, selectedNote, selectedChordNotes.chord.name, selectedChordNotes.displayName);
+    } else {
+      createList(name);
     }
-  }, [createList, addChordToList, selectedChordNotes, selectedNote]);
+  }, [createList, createListWithChord, selectedChordNotes, selectedNote]);
 
   // Open a saved list — select the first chord in it
   const handleOpenList = useCallback((listId: string) => {
@@ -127,11 +80,9 @@ function App() {
     const list = savedLists.find(l => l.id === listId);
     if (list && list.chords.length > 0) {
       const first = list.chords[0];
-      setSelectedNote(first.rootNote);
-      setSelectedChordName(first.chordName);
-      setFilterCategory('Show all');
+      selectFromEntry(first.rootNote, first.chordName);
     }
-  }, [openList, savedLists]);
+  }, [openList, savedLists, selectFromEntry]);
 
   const handleExportOne = useCallback((listId: string) => {
     const json = exportList(listId);
