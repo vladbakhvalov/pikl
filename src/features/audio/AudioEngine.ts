@@ -1,5 +1,18 @@
 import type { NoteName } from '../chords/types';
 import { getNoteFrequency } from '../chords/noteUtils';
+import {
+  DEFAULT_NOTE_DURATION,
+  NOTE_ATTACK_GAIN,
+  NOTE_ATTACK_TIME,
+  NOTE_SUSTAIN_GAIN,
+  NOTE_RELEASE_TIME,
+  DEFAULT_CHORD_DURATION,
+  CHORD_ATTACK_GAIN,
+  CHORD_ATTACK_TIME,
+  CHORD_SUSTAIN_GAIN,
+  CHORD_RELEASE_TIME,
+  OSCILLATOR_TYPE,
+} from './constants';
 
 interface PlayingOscillator {
   oscillator: OscillatorNode;
@@ -21,20 +34,26 @@ export class AudioEngine {
     return this.audioContext;
   }
 
-  playNote(note: NoteName, octave: number, duration: number = 0.5): void {
-    const ctx = this.getContext();
+  playNote(note: NoteName, octave: number, duration: number = DEFAULT_NOTE_DURATION): void {
+    let ctx: AudioContext;
+    try {
+      ctx = this.getContext();
+    } catch {
+      // AudioContext may be blocked by autoplay policy — silently bail out
+      return;
+    }
     const frequency = getNoteFrequency(note, octave);
 
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
 
     oscillator.frequency.value = frequency;
-    oscillator.type = 'sine';
+    oscillator.type = OSCILLATOR_TYPE;
 
     const now = ctx.currentTime;
     gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(0.3, now + 0.02);
-    gain.gain.linearRampToValueAtTime(0.2, now + duration - 0.1);
+    gain.gain.linearRampToValueAtTime(NOTE_ATTACK_GAIN, now + NOTE_ATTACK_TIME);
+    gain.gain.linearRampToValueAtTime(NOTE_SUSTAIN_GAIN, now + duration - NOTE_RELEASE_TIME);
     gain.gain.linearRampToValueAtTime(0, now + duration);
 
     oscillator.connect(gain);
@@ -52,8 +71,14 @@ export class AudioEngine {
     }, duration * 1000);
   }
 
-  playChord(notes: Array<{ note: NoteName; octave: number }>, duration: number = 1.0): void {
-    const ctx = this.getContext();
+  playChord(notes: Array<{ note: NoteName; octave: number }>, duration: number = DEFAULT_CHORD_DURATION): void {
+    let ctx: AudioContext;
+    try {
+      ctx = this.getContext();
+    } catch {
+      // AudioContext may be blocked by autoplay policy — silently bail out
+      return;
+    }
     const now = ctx.currentTime;
 
     // Stop any currently playing notes first
@@ -66,11 +91,11 @@ export class AudioEngine {
       const gain = ctx.createGain();
 
       oscillator.frequency.value = frequency;
-      oscillator.type = 'sine';
+      oscillator.type = OSCILLATOR_TYPE;
 
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.25, now + 0.05);
-      gain.gain.linearRampToValueAtTime(0.2, now + duration - 0.1);
+      gain.gain.linearRampToValueAtTime(CHORD_ATTACK_GAIN, now + CHORD_ATTACK_TIME);
+      gain.gain.linearRampToValueAtTime(CHORD_SUSTAIN_GAIN, now + duration - CHORD_RELEASE_TIME);
       gain.gain.linearRampToValueAtTime(0, now + duration);
 
       oscillator.connect(gain);

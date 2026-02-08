@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SelectedChord } from './types';
 import { useAudioSynthesis } from '../audio/useAudioSynthesis';
+import { PLAY_CHORD_DURATION } from './constants';
 import { Popover } from '../../shared/components/Popover';
 import './PlayChordButton.css';
 
@@ -25,7 +26,7 @@ export function PlayChordButton({
   const [confirmAdd, setConfirmAdd] = useState(false);
 
   const handlePlay = () => {
-    playChord(selectedChord.notesWithOctave, 1.2);
+    playChord(selectedChord.notesWithOctave, PLAY_CHORD_DURATION);
   };
 
   const handleAddClick = () => {

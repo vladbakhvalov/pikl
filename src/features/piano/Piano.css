@@ -1,11 +1,11 @@
 .piano-container {
   display: flex;
   gap: 2px;
-  background: #333;
-  padding: 20px;
-  border-radius: 8px;
+  background: var(--color-text);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  margin: 20px 0;
+  margin: var(--spacing-xl) 0;
   position: relative;
 }
 
@@ -36,30 +36,30 @@
   font-size: 12px;
   font-weight: bold;
   transition: all 0.1s ease;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .white-key {
   width: 50px;
   height: 224px;
-  background: white;
-  color: #333;
-  border: 1px solid #999;
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-text-muted);
   pointer-events: auto;
 }
 
 .white-key:hover {
-  background: #f0f0f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background: var(--color-bg-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .white-key:active {
-  background: #e0e0e0;
+  background: var(--color-border-alt);
   transform: translateY(2px);
 }
 
 .white-key.highlighted {
-  background: #4CAF50;
+  background: var(--color-success);
   color: white;
   box-shadow: 0 0 10px rgba(76, 175, 80, 0.6);
 }
@@ -74,7 +74,7 @@
   position: absolute;
   width: 32px;
   height: 140px;
-  background: #1a1a1a;
+  background: var(--color-piano-black);
   color: white;
   border: 1px solid #000;
   pointer-events: auto;
@@ -83,12 +83,12 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 8px;
+  padding-bottom: var(--spacing-sm);
   font-size: 10px;
 }
 
 .black-key:hover {
-  background: #333;
+  background: var(--color-text);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -97,6 +97,6 @@
 }
 
 .black-key.highlighted {
-  background: #2196F3;
+  background: var(--color-info);
   box-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
 }

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import type { ChordListEntry } from './shared/types';
+import { EXPORT_ALL_FILENAME, MIME_TYPE_JSON } from './features/chord-lists/constants';
 import { useChordLists } from './features/chord-lists/useChordLists';
 import { useChordSelection } from './app/useChordSelection';
 import { Piano } from './features/piano/Piano';
@@ -11,14 +12,18 @@ import { ChordListBar } from './features/chord-lists/ChordListBar';
 import { SavedListsBrowser } from './features/chord-lists/SavedListsBrowser';
 import './App.css';
 
-function downloadJson(json: string, filename: string) {
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+function downloadJson(json: string, filename: string): void {
+  try {
+    const blob = new Blob([json], { type: MIME_TYPE_JSON });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    console.warn('Failed to download file:', err);
+  }
 }
 
 function App() {
@@ -92,13 +97,13 @@ function App() {
 
   const handleExportAll = useCallback(() => {
     const json = exportAllLists();
-    downloadJson(json, 'all-chord-lists.json');
+    downloadJson(json, EXPORT_ALL_FILENAME);
   }, [exportAllLists]);
 
   const handleImport = useCallback((json: string) => {
     const result = importLists(json);
     if (!result.success) {
-      alert(result.error || 'Import failed');
+      console.warn('Import failed:', result.error);
     }
   }, [importLists]);
 

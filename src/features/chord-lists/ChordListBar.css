@@ -1,9 +1,9 @@
 .chord-list-bar {
-  background: #f8f9fb;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-alt);
+  border-radius: var(--radius-lg);
+  padding: 14px var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 }
 
 .list-header {
@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
-  gap: 12px;
+  gap: var(--spacing-md);
 }
 
 .list-name-section {
@@ -22,13 +22,13 @@
 .name-display {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .list-name {
   font-size: 16px;
   font-weight: 700;
-  color: #333;
+  color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -39,8 +39,8 @@
   border: none;
   cursor: pointer;
   font-size: 14px;
-  padding: 2px 4px;
-  border-radius: 4px;
+  padding: 2px var(--spacing-xs);
+  border-radius: var(--radius-sm);
   opacity: 0.6;
   transition: opacity 0.15s;
 }
@@ -57,8 +57,8 @@
 .list-name-input {
   flex: 1;
   padding: 6px 10px;
-  border: 2px solid #667eea;
-  border-radius: 4px;
+  border: 2px solid var(--color-brand-primary);
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 600;
   outline: none;
@@ -66,17 +66,17 @@
 
 .list-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-sm);
   align-items: center;
   flex-shrink: 0;
 }
 
 .save-list-btn {
-  padding: 6px 12px;
-  background: #4CAF50;
+  padding: 6px var(--spacing-md);
+  background: var(--color-success);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -85,26 +85,26 @@
 }
 
 .save-list-btn:hover {
-  background: #43a047;
+  background: var(--color-success-hover);
 }
 
 .close-list-btn {
   width: 28px;
   height: 28px;
   background: #eee;
-  color: #666;
+  color: var(--color-text-secondary);
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: var(--transition-fast);
 }
 
 .close-list-btn:hover {
-  background: #e74c3c;
+  background: var(--color-danger);
   color: white;
 }
 
@@ -117,38 +117,38 @@
 .chord-tag {
   display: inline-flex;
   align-items: center;
-  background: white;
-  border: 1px solid #d0d0d0;
-  border-radius: 14px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-pill);
   padding: 0;
   font-size: 12px;
   cursor: grab;
-  transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
 
 .chord-tag:active {
   cursor: grabbing;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md);
   transform: scale(1.05);
 }
 
 .chord-tag-name {
   background: none;
   border: none;
-  padding: 4px 4px 4px 10px;
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) 10px;
   font-size: 12px;
   font-weight: 500;
-  color: #333;
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .chord-tag-name:hover {
-  color: #667eea;
+  color: var(--color-brand-primary);
 }
 
 .chord-tag-remove {
-  padding: 4px 8px 4px 4px;
+  padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
   color: #aaa;
   font-size: 14px;
   font-weight: 700;
@@ -158,12 +158,12 @@
 }
 
 .chord-tag-remove:hover {
-  color: #e74c3c;
+  color: var(--color-danger);
 }
 
 .empty-list-hint {
   font-size: 13px;
-  color: #999;
+  color: var(--color-text-muted);
   text-align: center;
-  padding: 8px 0;
+  padding: var(--spacing-sm) 0;
 }

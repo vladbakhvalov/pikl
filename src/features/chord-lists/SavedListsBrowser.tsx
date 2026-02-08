@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { ChordListData } from './types';
+import { MAX_VISIBLE_CHORD_TAGS } from './constants';
 import { ConfirmPopover } from '../../shared/components/Popover';
 import './SavedListsBrowser.css';
 
@@ -36,6 +37,9 @@ export function SavedListsBrowser({
       if (typeof reader.result === 'string') {
         onImport(reader.result);
       }
+    };
+    reader.onerror = () => {
+      console.warn('Failed to read import file:', reader.error);
     };
     reader.readAsText(file);
     // Reset so the same file can be re-imported
@@ -88,10 +92,10 @@ export function SavedListsBrowser({
                 <span className="list-card-count">{list.chords.length} chords</span>
               </div>
               <div className="list-card-chords">
-                {list.chords.slice(0, 8).map(c => (
+                {list.chords.slice(0, MAX_VISIBLE_CHORD_TAGS).map(c => (
                   <span key={c.id} className="list-card-chord-tag">{c.displayName}</span>
                 ))}
-                {list.chords.length > 8 && <span className="list-card-more">+{list.chords.length - 8}</span>}
+                {list.chords.length > MAX_VISIBLE_CHORD_TAGS && <span className="list-card-more">+{list.chords.length - MAX_VISIBLE_CHORD_TAGS}</span>}
               </div>
               <div className="list-card-footer">
                 <span className="list-card-date">{formatDate(list.updatedAt)}</span>

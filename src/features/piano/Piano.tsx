@@ -2,21 +2,19 @@ import type { NoteName } from '../chords/types';
 import type { ChordNoteWithOctave } from './types';
 import { noteToSemitone } from '../chords/noteUtils';
 import { useAudioSynthesis } from '../audio/useAudioSynthesis';
+import {
+  WHITE_NOTES,
+  BLACK_KEY_POSITIONS,
+  PIANO_OCTAVE_RANGE,
+  KEY_CLICK_DURATION,
+  WHITE_KEYS_PER_OCTAVE,
+} from './constants';
 import './Piano.css';
 
 interface PianoProps {
   highlightedNotes?: ChordNoteWithOctave[];
   onKeyClick?: (note: NoteName, octave: number) => void;
 }
-
-const whiteNotes: NoteName[] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-const blackNotes: Array<{ note: NoteName; position: number }> = [
-  { note: 'C#', position: 0.99 },
-  { note: 'D#', position: 1.99 },
-  { note: 'F#', position: 3.99 },
-  { note: 'G#', position: 4.99 },
-  { note: 'A#', position: 5.99 },
-];
 
 export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
   const { playNote } = useAudioSynthesis();
@@ -30,16 +28,16 @@ export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
   };
 
   const handleKeyClick = (note: NoteName, octave: number) => {
-    playNote(note, octave, 0.3);
+    playNote(note, octave, KEY_CLICK_DURATION);
     onKeyClick?.(note, octave);
   };
 
   return (
     <div className="piano-container">
-      {[3, 4].map(octave => (
+      {PIANO_OCTAVE_RANGE.map(octave => (
         <div key={octave} className="piano-octave">
           <div className="white-keys">
-            {whiteNotes.map(note => (
+            {WHITE_NOTES.map(note => (
               <button
                 key={`${note}-${octave}`}
                 className={`key white-key ${isHighlighted(note, octave) ? 'highlighted' : ''}`}
@@ -51,11 +49,11 @@ export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
             ))}
           </div>
           <div className="black-keys">
-            {blackNotes.map(({ note, position }) => (
+            {BLACK_KEY_POSITIONS.map(({ note, position }) => (
               <button
                 key={`${note}-${octave}`}
                 className={`key black-key ${isHighlighted(note, octave) ? 'highlighted' : ''}`}
-                style={{ left: `${(position / 7) * 100}%` }}
+                style={{ left: `${(position / WHITE_KEYS_PER_OCTAVE) * 100}%` }}
                 onClick={() => handleKeyClick(note, octave)}
                 title={`${note}${octave}`}
               />

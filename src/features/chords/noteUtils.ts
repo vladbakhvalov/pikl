@@ -40,19 +40,25 @@ export const allNotes: NoteName[] = [
   'F', 'F#', 'Gb', 'G', 'G#', 'Ab', 'A', 'A#', 'Bb', 'B',
 ];
 
-const A4_MIDI = 57;
-const A4_FREQ = 440;
+/** MIDI note number for A4 (used as reference for frequency calculation) */
+export const A4_MIDI = 57;
+
+/** Standard tuning frequency for A4 in Hz */
+export const A4_FREQ = 440;
+
+/** Number of semitones in one octave */
+export const SEMITONES_PER_OCTAVE = 12;
 
 export function getNoteFrequency(note: NoteName, octave: number): number {
   const semitone = noteToSemitone[note];
-  const midiNote = octave * 12 + semitone;
-  return A4_FREQ * Math.pow(2, (midiNote - A4_MIDI) / 12);
+  const midiNote = octave * SEMITONES_PER_OCTAVE + semitone;
+  return A4_FREQ * Math.pow(2, (midiNote - A4_MIDI) / SEMITONES_PER_OCTAVE);
 }
 
 export function getChordNotes(rootNote: NoteName, intervals: number[]): NoteName[] {
   const rootSemitone = noteToSemitone[rootNote];
   return intervals.map(interval => {
-    const semitone = (rootSemitone + interval) % 12;
+    const semitone = (rootSemitone + interval) % SEMITONES_PER_OCTAVE;
     const options = semitonesToNote[semitone];
     const flatOption = options.find(note => note.includes('b'));
     return flatOption || options[0];
@@ -67,8 +73,8 @@ export function getChordNotesWithOctave(
   const rootSemitone = noteToSemitone[rootNote];
   return intervals.map(interval => {
     const absoluteSemitone = rootSemitone + interval;
-    const octave = startOctave + Math.floor(absoluteSemitone / 12);
-    const semitone = absoluteSemitone % 12;
+    const octave = startOctave + Math.floor(absoluteSemitone / SEMITONES_PER_OCTAVE);
+    const semitone = absoluteSemitone % SEMITONES_PER_OCTAVE;
     const options = semitonesToNote[semitone];
     const flatOption = options.find(n => n.includes('b'));
     const note = flatOption || options[0];
@@ -78,7 +84,7 @@ export function getChordNotesWithOctave(
 
 export function getMidiNote(note: NoteName, octave: number): number {
   const semitone = noteToSemitone[note];
-  return octave * 12 + semitone;
+  return octave * SEMITONES_PER_OCTAVE + semitone;
 }
 
 /**

@@ -14,12 +14,17 @@ export class LocalStorageChordListRepository implements ChordListRepository {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch {
+    } catch (err) {
+      console.warn('Failed to load chord lists from localStorage:', err);
       return [];
     }
   }
 
   save(lists: ChordListData[]): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(lists));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lists));
+    } catch (err) {
+      console.warn('Failed to save chord lists to localStorage:', err);
+    }
   }
 }

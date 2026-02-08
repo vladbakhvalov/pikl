@@ -1,51 +1,51 @@
 .saved-lists-browser {
-  margin-bottom: 24px;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .browser-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-md);
 }
 
 .browser-header h3 {
   font-size: 16px;
   font-weight: 700;
-  color: #333;
+  color: var(--color-text);
   margin: 0;
 }
 
 .browser-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .browser-btn {
-  padding: 6px 12px;
-  background: #f0f0f0;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 6px var(--spacing-md);
+  background: var(--color-bg-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: var(--transition-fast);
   white-space: nowrap;
 }
 
 .browser-btn:hover {
-  background: #e0e0e0;
+  background: var(--color-border-alt);
   border-color: #ccc;
 }
 
 .no-lists {
   font-size: 13px;
-  color: #999;
+  color: var(--color-text-muted);
   text-align: center;
-  padding: 16px;
-  background: #f8f9fb;
-  border-radius: 8px;
-  border: 1px dashed #ddd;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border);
 }
 
 .lists-grid {
@@ -55,20 +55,20 @@
 }
 
 .list-card {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 12px;
-  transition: all 0.15s;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-alt);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  transition: var(--transition-fast);
 }
 
 .list-card:hover {
-  border-color: #667eea;
+  border-color: var(--color-brand-primary);
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
 }
 
 .list-card.active {
-  border-color: #667eea;
+  border-color: var(--color-brand-primary);
   background: #f0f3ff;
 }
 
@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .list-card-name {
@@ -84,7 +84,7 @@
   border: none;
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   cursor: pointer;
   padding: 0;
   text-align: left;
@@ -95,26 +95,26 @@
 }
 
 .list-card-name:hover {
-  color: #667eea;
+  color: var(--color-brand-primary);
 }
 
 .list-card-count {
   font-size: 11px;
   color: #888;
   flex-shrink: 0;
-  margin-left: 8px;
+  margin-left: var(--spacing-sm);
 }
 
 .list-card-chords {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
 }
 
 .list-card-chord-tag {
-  background: #eef;
-  color: #667eea;
+  background: var(--color-bg-chord-tag);
+  color: var(--color-brand-primary);
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 10px;
@@ -122,9 +122,9 @@
 }
 
 .list-card-more {
-  color: #999;
+  color: var(--color-text-muted);
   font-size: 10px;
-  padding: 2px 4px;
+  padding: 2px var(--spacing-xs);
 }
 
 .list-card-footer {
@@ -140,7 +140,7 @@
 
 .list-card-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .list-card-btn {
@@ -148,8 +148,8 @@
   border: none;
   cursor: pointer;
   font-size: 14px;
-  padding: 2px 4px;
-  border-radius: 4px;
+  padding: 2px var(--spacing-xs);
+  border-radius: var(--radius-sm);
   opacity: 0.5;
   transition: opacity 0.15s;
 }

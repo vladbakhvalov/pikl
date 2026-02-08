@@ -2,6 +2,12 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import type { ChordListData } from './types';
 import { LocalStorageChordListRepository } from './storage';
 import type { ChordListRepository } from './storage';
+import {
+  EXPORT_FORMAT_TYPE,
+  EXPORT_FORMAT_VERSION,
+  ERROR_INVALID_FORMAT,
+  ERROR_PARSE_FAILED,
+} from './constants';
 
 /**
  * Manages the saved-lists collection: CRUD, persistence, import/export.
@@ -39,18 +45,18 @@ export function useChordListStorage(repo?: ChordListRepository) {
   const exportList = useCallback((listId: string): string => {
     const list = savedLists.find(l => l.id === listId);
     if (!list) return '{}';
-    return JSON.stringify({ type: 'pikl-chord-list', version: 1, lists: [list] }, null, 2);
+    return JSON.stringify({ type: EXPORT_FORMAT_TYPE, version: EXPORT_FORMAT_VERSION, lists: [list] }, null, 2);
   }, [savedLists]);
 
   const exportAllLists = useCallback((): string => {
-    return JSON.stringify({ type: 'pikl-chord-list', version: 1, lists: savedLists }, null, 2);
+    return JSON.stringify({ type: EXPORT_FORMAT_TYPE, version: EXPORT_FORMAT_VERSION, lists: savedLists }, null, 2);
   }, [savedLists]);
 
   const importLists = useCallback((jsonStr: string): { success: boolean; count: number; error?: string } => {
     try {
       const data = JSON.parse(jsonStr);
-      if (data.type !== 'pikl-chord-list' || !Array.isArray(data.lists)) {
-        return { success: false, count: 0, error: 'Invalid file format' };
+      if (data.type !== EXPORT_FORMAT_TYPE || !Array.isArray(data.lists)) {
+        return { success: false, count: 0, error: ERROR_INVALID_FORMAT };
       }
       const imported: ChordListData[] = data.lists;
       setSavedLists(prev => {
@@ -64,7 +70,7 @@ export function useChordListStorage(repo?: ChordListRepository) {
       });
       return { success: true, count: imported.length };
     } catch {
-      return { success: false, count: 0, error: 'Failed to parse JSON' };
+      return { success: false, count: 0, error: ERROR_PARSE_FAILED };
     }
   }, []);
 

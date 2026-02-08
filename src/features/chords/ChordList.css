@@ -1,58 +1,58 @@
 .chord-list-container {
-  margin-bottom: 24px;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .chord-list-container label {
   display: block;
   font-size: 16px;
   font-weight: 600;
-  margin-bottom: 12px;
-  color: #333;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
 }
 
 .chord-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 8px;
+  gap: var(--spacing-sm);
   max-height: 300px;
   overflow-y: auto;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  background: #fafafa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  background: var(--color-bg-panel);
 }
 
 .no-chords {
   grid-column: 1 / -1;
   text-align: center;
-  color: #999;
-  padding: 16px;
+  color: var(--color-text-muted);
+  padding: var(--spacing-lg);
   font-size: 14px;
 }
 
 .chord-button {
   padding: 10px;
-  border: 2px solid #ddd;
-  background: white;
-  color: #333;
-  border-radius: 6px;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-weight: 500;
   font-size: 12px;
-  transition: all 0.2s ease;
+  transition: var(--transition-base);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .chord-button:hover {
-  border-color: #FF9800;
+  border-color: var(--color-warning);
   background: #fff8f0;
 }
 
 .chord-button.active {
-  background: #FF9800;
+  background: var(--color-warning);
   color: white;
-  border-color: #FF9800;
-  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+  border-color: var(--color-warning);
+  box-shadow: 0 2px 8px var(--color-warning-shadow);
 }

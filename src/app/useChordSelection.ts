@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import type { NoteName, Chord, FilterCategory } from '../shared/types';
+import { FILTER_SHOW_ALL } from '../features/chords/types';
 import type { SelectedChord } from '../features/piano/types';
 import { chordDefinitions } from '../features/chords/chords';
 import { getChordNotes, getChordNotesWithOctave, getChordDisplayName } from '../features/chords/noteUtils';
@@ -11,12 +12,12 @@ import { getChordNotes, getChordNotesWithOctave, getChordDisplayName } from '../
 export function useChordSelection() {
   const [selectedNote, setSelectedNote] = useState<NoteName | null>(null);
   const [selectedChordName, setSelectedChordName] = useState<string | null>(null);
-  const [filterCategory, setFilterCategory] = useState<FilterCategory>('Show all');
+  const [filterCategory, setFilterCategory] = useState<FilterCategory>(FILTER_SHOW_ALL);
 
   // Filter chords by category
   const filteredChords = useMemo(() => {
     return chordDefinitions.filter(
-      chord => filterCategory === 'Show all' || chord.category === filterCategory,
+      chord => filterCategory === FILTER_SHOW_ALL || chord.category === filterCategory,
     );
   }, [filterCategory]);
 
@@ -61,14 +62,14 @@ export function useChordSelection() {
   const handleSelectNote = useCallback((note: NoteName) => {
     setSelectedNote(note);
     setSelectedChordName(null);
-    setFilterCategory('Show all');
+    setFilterCategory(FILTER_SHOW_ALL);
   }, []);
 
   // Select a chord from a list entry (tag click)
   const selectFromEntry = useCallback((rootNote: NoteName, chordName: string) => {
     setSelectedNote(rootNote);
     setSelectedChordName(chordName);
-    setFilterCategory('Show all');
+    setFilterCategory(FILTER_SHOW_ALL);
   }, []);
 
   return {
