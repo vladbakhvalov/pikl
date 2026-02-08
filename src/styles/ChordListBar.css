@@ -1,0 +1,169 @@
+.chord-list-bar {
+  background: #f8f9fb;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.list-name-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.name-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rename-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.rename-btn:hover {
+  opacity: 1;
+}
+
+.name-edit {
+  display: flex;
+  gap: 6px;
+}
+
+.list-name-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+
+.list-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.save-list-btn {
+  padding: 6px 12px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.save-list-btn:hover {
+  background: #43a047;
+}
+
+.close-list-btn {
+  width: 28px;
+  height: 28px;
+  background: #eee;
+  color: #666;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.close-list-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+.chord-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chord-tag {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #d0d0d0;
+  border-radius: 14px;
+  padding: 0;
+  font-size: 12px;
+  cursor: grab;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.chord-tag:active {
+  cursor: grabbing;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.chord-tag-name {
+  background: none;
+  border: none;
+  padding: 4px 4px 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+}
+
+.chord-tag-name:hover {
+  color: #667eea;
+}
+
+.chord-tag-remove {
+  padding: 4px 8px 4px 4px;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.chord-tag-remove:hover {
+  color: #e74c3c;
+}
+
+.empty-list-hint {
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+  padding: 8px 0;
+}

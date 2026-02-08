@@ -41,3 +41,101 @@
 .play-button:active {
   transform: translateY(0);
 }
+
+.chord-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.chord-actions .play-button {
+  flex: 1;
+}
+
+.add-to-list-button {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.add-to-list-button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: white;
+}
+
+.create-list-inline {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.create-list-input {
+  padding: 8px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 14px;
+  width: 120px;
+}
+
+.create-list-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.create-list-ok {
+  padding: 8px 12px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-list-cancel {
+  padding: 8px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.confirm-popover {
+  padding: 8px;
+  text-align: center;
+}
+
+.confirm-popover p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #333;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.confirm-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+}
+
+.confirm-cancel {
+  background: #999;
+}

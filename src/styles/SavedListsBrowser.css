@@ -1,0 +1,159 @@
+.saved-lists-browser {
+  margin-bottom: 24px;
+}
+
+.browser-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.browser-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.browser-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.browser-btn {
+  padding: 6px 12px;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.browser-btn:hover {
+  background: #e0e0e0;
+  border-color: #ccc;
+}
+
+.no-lists {
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+  padding: 16px;
+  background: #f8f9fb;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+}
+
+.lists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.list-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.15s;
+}
+
+.list-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.list-card.active {
+  border-color: #667eea;
+  background: #f0f3ff;
+}
+
+.list-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.list-card-name {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.list-card-name:hover {
+  color: #667eea;
+}
+
+.list-card-count {
+  font-size: 11px;
+  color: #888;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.list-card-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.list-card-chord-tag {
+  background: #eef;
+  color: #667eea;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.list-card-more {
+  color: #999;
+  font-size: 10px;
+  padding: 2px 4px;
+}
+
+.list-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list-card-date {
+  font-size: 10px;
+  color: #aaa;
+}
+
+.list-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.list-card-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.list-card-btn:hover {
+  opacity: 1;
+}
