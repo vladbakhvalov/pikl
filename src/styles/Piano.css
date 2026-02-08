@@ -1,0 +1,102 @@
+.piano-container {
+  display: flex;
+  gap: 2px;
+  background: #333;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin: 20px 0;
+  position: relative;
+}
+
+.piano-octave {
+  position: relative;
+  display: flex;
+  gap: 2px;
+}
+
+.white-keys {
+  display: flex;
+  gap: 2px;
+}
+
+.black-keys {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  display: flex;
+  pointer-events: none;
+}
+
+.key {
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: all 0.1s ease;
+  border-radius: 4px;
+}
+
+.white-key {
+  width: 50px;
+  height: 224px;
+  background: white;
+  color: #333;
+  border: 1px solid #999;
+  pointer-events: auto;
+}
+
+.white-key:hover {
+  background: #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.white-key:active {
+  background: #e0e0e0;
+  transform: translateY(2px);
+}
+
+.white-key.highlighted {
+  background: #4CAF50;
+  color: white;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.6);
+}
+
+.white-key .note-label {
+  display: block;
+  margin-top: 190px;
+  font-size: 11px;
+}
+
+.black-key {
+  position: absolute;
+  width: 32px;
+  height: 140px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #000;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  margin-left: 1px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  font-size: 10px;
+}
+
+.black-key:hover {
+  background: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.black-key:active {
+  transform: translateX(-50%) translateY(2px);
+}
+
+.black-key.highlighted {
+  background: #2196F3;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
+}
