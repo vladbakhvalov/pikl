@@ -43,9 +43,11 @@ describe('useChordLists', () => {
 
     it('handles corrupt localStorage data gracefully', () => {
       localStorage.setItem('pikl-chord-lists', 'not valid json{{{');
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
       const { result } = renderHook(() => useChordLists());
       expect(result.current.savedLists).toEqual([]);
+      warnSpy.mockRestore();
     });
   });
 

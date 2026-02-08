@@ -43,6 +43,7 @@ export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
                 className={`key white-key ${isHighlighted(note, octave) ? 'highlighted' : ''}`}
                 onClick={() => handleKeyClick(note, octave)}
                 title={`${note}${octave}`}
+                aria-label={`${note}${octave}`}
               >
                 <span className="note-label">{note}</span>
               </button>
@@ -56,6 +57,7 @@ export function Piano({ highlightedNotes = [], onKeyClick }: PianoProps) {
                 style={{ left: `${(position / WHITE_KEYS_PER_OCTAVE) * 100}%` }}
                 onClick={() => handleKeyClick(note, octave)}
                 title={`${note}${octave}`}
+                aria-label={`${note}${octave}`}
               />
             ))}
           </div>

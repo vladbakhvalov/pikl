@@ -12,7 +12,6 @@ interface ChordListBarProps {
   onChordClick: (entry: ChordListEntry) => void;
   onSave: () => void;
   onClose: () => void;
-  activeEntryId?: string | null;
 }
 
 export function ChordListBar({
@@ -105,16 +104,25 @@ export function ChordListBar({
       </div>
 
       {activeList.chords.length > 0 && (
-        <div className="chord-tags">
+        <div className="chord-tags" role="list" aria-label="Chord list">
           {activeList.chords.map((entry, index) => (
             <div
               key={entry.id}
               className="chord-tag"
+              role="listitem"
+              tabIndex={0}
               draggable
               onDragStart={() => handleDragStart(index)}
               onDragEnter={() => handleDragEnter(index)}
               onDragEnd={handleDragEnd}
               onDragOver={e => e.preventDefault()}
+              onKeyDown={e => {
+                if (e.key === 'ArrowLeft' && index > 0) {
+                  onReorder(index, index - 1);
+                } else if (e.key === 'ArrowRight' && index < activeList.chords.length - 1) {
+                  onReorder(index, index + 1);
+                }
+              }}
             >
               <button
                 className="chord-tag-name"

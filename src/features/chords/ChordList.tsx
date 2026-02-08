@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { Chord } from './types';
 import './ChordList.css';
 
@@ -7,25 +8,29 @@ interface ChordListProps {
   onSelectChord: (chord: Chord) => void;
 }
 
-export function ChordList({ chords, selectedChordName, onSelectChord }: ChordListProps) {
+export const ChordList = memo(function ChordList({ chords, selectedChordName, onSelectChord }: ChordListProps) {
   return (
     <div className="chord-list-container">
       <label>Available Chords:</label>
-      <div className="chord-list">
+      <div className="chord-list" role="group" aria-label="Available chords">
         {chords.length === 0 ? (
           <p className="no-chords">Select a note to view chords</p>
         ) : (
-          chords.map(chord => (
-            <button
-              key={chord.name}
-              className={`chord-button ${selectedChordName === (chord.displayName || chord.name) ? 'active' : ''}`}
-              onClick={() => onSelectChord(chord)}
-            >
-              {chord.displayName || chord.name}
-            </button>
-          ))
+          chords.map(chord => {
+            const display = chord.displayName || chord.name;
+            return (
+              <button
+                key={chord.name}
+                className={`chord-button ${selectedChordName === display ? 'active' : ''}`}
+                onClick={() => onSelectChord(chord)}
+                aria-pressed={selectedChordName === display}
+              >
+                {display}
+              </button>
+            );
+          })
         )}
       </div>
     </div>
   );
-}
+});

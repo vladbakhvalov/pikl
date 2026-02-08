@@ -34,8 +34,10 @@ describe('LocalStorageChordListRepository', () => {
 
   it('load returns empty array on corrupt JSON', () => {
     localStorage.setItem('pikl-chord-lists', 'not-json{');
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const repo = new LocalStorageChordListRepository();
     expect(repo.load()).toEqual([]);
+    warnSpy.mockRestore();
   });
 
   it('save overwrites previous data', () => {

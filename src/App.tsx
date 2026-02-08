@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import type { ChordListEntry } from './shared/types';
 import { EXPORT_ALL_FILENAME, MIME_TYPE_JSON } from './features/chord-lists/constants';
 import { useChordLists } from './features/chord-lists/useChordLists';
@@ -59,6 +59,10 @@ function App() {
     importLists,
   } = useChordLists();
 
+  // Keep a ref to savedLists so callbacks don't depend on the array identity
+  const savedListsRef = useRef(savedLists);
+  savedListsRef.current = savedLists;
+
   // Select a chord from the list bar tag click
   const handleListChordClick = useCallback((entry: ChordListEntry) => {
     selectFromEntry(entry.rootNote, entry.chordName);
@@ -82,18 +86,18 @@ function App() {
   // Open a saved list — select the first chord in it
   const handleOpenList = useCallback((listId: string) => {
     openList(listId);
-    const list = savedLists.find(l => l.id === listId);
+    const list = savedListsRef.current.find(l => l.id === listId);
     if (list && list.chords.length > 0) {
       const first = list.chords[0];
       selectFromEntry(first.rootNote, first.chordName);
     }
-  }, [openList, savedLists, selectFromEntry]);
+  }, [openList, selectFromEntry]);
 
   const handleExportOne = useCallback((listId: string) => {
     const json = exportList(listId);
-    const list = savedLists.find(l => l.id === listId);
+    const list = savedListsRef.current.find(l => l.id === listId);
     downloadJson(json, `${list?.name || 'chord-list'}.json`);
-  }, [exportList, savedLists]);
+  }, [exportList]);
 
   const handleExportAll = useCallback(() => {
     const json = exportAllLists();
